@@ -6,17 +6,10 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class RegisterTests {
 
-    //https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register
-
-    //register-login-input
-    //register-password-input
-    //confirm-password-input
-    //register-error-message
-
     @Test
     @Disabled("TODO: add randomize user generation")
     void successRegisterTest() {
-        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register");
+        open("/register");
 
         $("[data-testid=register-login-input]").setValue("user1");
         $("[data-testid=register-password-input]").setValue("password1");
@@ -28,7 +21,7 @@ public class RegisterTests {
     }
 @Test
     void alreadyExistingUserTest() {
-        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/register");
+        open("/register");
 
         $("[data-testid=register-login-input]").setValue("user1");
         $("[data-testid=register-password-input]").setValue("password1");
