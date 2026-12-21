@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
-public class RegisterTests {
+public class RegisterTests extends TestBase {
 
     @Test
     @Disabled("TODO: add randomize user generation")
@@ -17,9 +17,9 @@ public class RegisterTests {
 
         $("[data-testid=welcome-message]").shouldBe(text("Welcome, user1"));
 
-        closeWebDriver();
     }
-@Test
+
+    @Test
     void alreadyExistingUserTest() {
         open("/register");
 
@@ -29,7 +29,6 @@ public class RegisterTests {
 
         $("[data-testid=register-error-message]").shouldBe(text("Username already taken"));
 
-        closeWebDriver();
     }
 
 }

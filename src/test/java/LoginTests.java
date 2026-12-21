@@ -3,7 +3,7 @@ import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
-public class LoginTests {
+public class LoginTests extends TestBase {
 
     @Test
     void successfullLoginTest() {
@@ -14,7 +14,6 @@ public class LoginTests {
 
         $("[data-testid=welcome-message]").shouldBe(text("Welcome, user1"));
 
-        closeWebDriver();
     }
 
     @Test
@@ -26,7 +25,6 @@ public class LoginTests {
 
         $("[data-testid=error-message]").shouldBe(text("Wrong login or password"));
 
-        closeWebDriver();
     }
 
     @Test
@@ -37,6 +35,5 @@ public class LoginTests {
 
         $("[data-testid=error-message]").shouldBe(text("Password is required (minimum 6 characters)"));
 
-        closeWebDriver();
     }
 }
